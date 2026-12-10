@@ -39,15 +39,14 @@ button,input,textarea{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* kop */
-.top{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center}
-.top .logo{width:56px;height:56px;border-radius:50%;display:block}
+.top{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
 .kicker{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .top h1{font-size:clamp(1.9rem,5vw,2.7rem);color:var(--accent);font-weight:700}
 .counter{display:flex;align-items:baseline;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;box-shadow:var(--shadow)}
 .counter strong{font-family:var(--font-head);font-size:1.9rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
 .counter span{font-weight:600;color:var(--muted)}
 .intro{grid-column:1/-1;max-width:70ch;color:var(--muted)}
-@media (max-width:640px){.top{grid-template-columns:auto 1fr}.counter{grid-column:1/-1;justify-self:start}}
+@media (max-width:640px){.top{grid-template-columns:1fr}.counter{grid-column:1/-1;justify-self:start}}
 
 /* tabs */
 .tabs{display:flex;gap:6px;border-bottom:2px solid var(--line)}
@@ -229,7 +228,6 @@ details.more .inner{display:flex;flex-direction:column;gap:16px}
 
 <div class="wrap">
   <header class="top">
-    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDYiIGZpbGw9IiM0NjU3MWIiLz48cGF0aCBkPSJNNDggNzYgQyA0OCA1OCA0OCA0NiA0OCAzMCIgc3Ryb2tlPSIjOTNhYjY3IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00OCA1MiBDIDMyIDUyIDI0IDQyIDI0IDMwIEMgMzggMzAgNDggMzggNDggNTIgWiIgZmlsbD0iIzkzYWI2NyIvPjxwYXRoIGQ9Ik00OCA0NCBDIDYyIDQ0IDcyIDM2IDcyIDIyIEMgNTggMjIgNDggMzAgNDggNDQgWiIgZmlsbD0iI2ViZGM4NiIvPjwvc3ZnPg==" alt="Logo Transformatie Palliatieve Zorg Midden-Nederland" width="56" height="56">
     <div>
       <p class="kicker">Transformatie Palliatieve Zorg Midden-Nederland</p>
       <h1>Inspiratieboom</h1>
