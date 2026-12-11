@@ -603,12 +603,16 @@ function startIntro(q,now){
   }else go();
 }
 /* intro opnieuw afspelen met de blaadjes die nu aan de boom hangen */
-function replayIntro(){
+var replayTimer=null;
+function replayIntro(delay){
   if(reduced())return;
+  clearTimeout(replayTimer);replayTimer=null;
+  introGen++;
   var q=[];
   leafNodes.forEach(function(n,id){var l=leafById(id);if(l){n.classList.remove('new');n.classList.add('hold');q.push({el:n,l:l})}});
   trailG.textContent='';sparkG.textContent='';
-  startIntro(q,true);
+  if(typeof delay==='number'&&delay>0)replayTimer=setTimeout(function(){replayTimer=null;startIntro(q,true)},delay);
+  else startIntro(q,true);
 }
 
 /* ---------- tooltip en detailkaart ---------- */
@@ -662,14 +666,15 @@ function fsLabel(){fsBtn.textContent=stage.classList.contains('fs')?'Sluit volle
 function enterFs(){
   stage.classList.add('fs');document.body.classList.add('fs-lock');fsLabel();
   try{var p=stage.requestFullscreen&&stage.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}
-  setTimeout(replayIntro,350);
+  replayIntro(10000);
 }
 function exitFs(){
   stage.classList.remove('fs');document.body.classList.remove('fs-lock');fsLabel();
+  if(replayTimer)replayIntro();
   try{if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}}catch(e){}
 }
 fsBtn.addEventListener('click',function(){stage.classList.contains('fs')?exitFs():enterFs()});
-$('#replayBtn').addEventListener('click',replayIntro);
+$('#replayBtn').addEventListener('click',function(){replayIntro()});
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&stage.classList.contains('fs'))exitFs()});
 
 /* ---------- tabs ---------- */
