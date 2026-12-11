@@ -618,7 +618,6 @@ function openDetail(id,opener){
   function row(k,v){if(!v)return;dl.append(h('dt',{text:k}),h('dd',{text:v}))}
   row('Datum',fmtDate(l.date));row('Organisatie of regio',l.org);
   if(l.note){dl.append(h('dt',{text:'Toelichting'}),h('dd',{'class':'d-note',text:l.note}))}
-  row('Volgnummer','Blaadje '+l.seq);
   backdrop.hidden=false;$('#d-close').focus();
 }
 function closeDetail(){
