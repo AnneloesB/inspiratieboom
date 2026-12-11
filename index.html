@@ -663,13 +663,17 @@ document.addEventListener('keydown',function(e){
 /* ---------- volledig scherm ---------- */
 var stage=$('#stage'),fsBtn=$('#fsBtn');
 function fsLabel(){fsBtn.textContent=stage.classList.contains('fs')?'Sluit volledig scherm':'Volledig scherm'}
+/* het detailvenster moet binnen de stage staan, anders valt het weg achter volledig scherm */
+var backdropHome=backdrop.parentNode,backdropNext=backdrop.nextSibling;
 function enterFs(){
+  stage.appendChild(backdrop);
   stage.classList.add('fs');document.body.classList.add('fs-lock');fsLabel();
   try{var p=stage.requestFullscreen&&stage.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}
   replayIntro(10000);
 }
 function exitFs(){
   stage.classList.remove('fs');document.body.classList.remove('fs-lock');fsLabel();
+  if(backdrop.parentNode!==backdropHome)backdropHome.insertBefore(backdrop,backdropNext);
   if(replayTimer)replayIntro();
   try{if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}}catch(e){}
 }
