@@ -319,6 +319,7 @@ details.more .inner{display:flex;flex-direction:column;gap:16px}
       </svg>
       <div class="topbar">
         <span class="pill" id="stageCount">0 blaadjes</span>
+        <button class="btn ghost small" id="replayBtn" type="button" title="Speel de animatie opnieuw af">↻ Opnieuw afspelen</button>
         <button class="btn ghost small" id="fsBtn" type="button">Volledig scherm</button>
       </div>
       <div class="hud">
@@ -573,8 +574,10 @@ function introSpark(sp,cb){
   function step(ts){if(done)return;if(t0==null)t0=ts;var u=Math.min(1,(ts-t0)/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;place(pl.total*e);if(u>=1)finish();else requestAnimationFrame(step)}
   place(0);requestAnimationFrame(step);setTimeout(finish,dur+1500);
 }
-function startIntro(q){
+var introGen=0;
+function startIntro(q,now){
   var n=q.length;if(!n)return;
+  var gen=++introGen;
   var step=Math.min(220,3500/n),landed=0,counter=$('#count').parentNode;
   for(var i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=q[i];q[i]=q[j];q[j]=t}
   function setCount(k){var w=plural(k,'blaadje','blaadjes');$('#count').textContent=k;$('#countWord').textContent=w;$('#stageCount').textContent=k+' '+w}
@@ -583,7 +586,9 @@ function startIntro(q){
     q.forEach(function(it,i){
       var delay=i*step+Math.random()*step*1.5;
       setTimeout(function(){
+        if(gen!==introGen)return;
         introSpark(spotFor(it.l),function(){
+          if(gen!==introGen)return;
           var el=it.el;el.classList.remove('hold');el.classList.add('new');setTimeout(function(){el.classList.remove('new')},1600);
           landed++;setCount(landed);
           if(landed===n){counter.setAttribute('aria-live','polite');renderCounts()}
@@ -591,10 +596,19 @@ function startIntro(q){
       },delay);
     });
   }
-  if('IntersectionObserver' in window){
+  if(now)go();
+  else if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{threshold:.3});
     io.observe($('#stage'));
   }else go();
+}
+/* intro opnieuw afspelen met de blaadjes die nu aan de boom hangen */
+function replayIntro(){
+  if(reduced())return;
+  var q=[];
+  leafNodes.forEach(function(n,id){var l=leafById(id);if(l){n.classList.remove('new');n.classList.add('hold');q.push({el:n,l:l})}});
+  trailG.textContent='';sparkG.textContent='';
+  startIntro(q,true);
 }
 
 /* ---------- tooltip en detailkaart ---------- */
@@ -648,12 +662,14 @@ function fsLabel(){fsBtn.textContent=stage.classList.contains('fs')?'Sluit volle
 function enterFs(){
   stage.classList.add('fs');document.body.classList.add('fs-lock');fsLabel();
   try{var p=stage.requestFullscreen&&stage.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}
+  setTimeout(replayIntro,350);
 }
 function exitFs(){
   stage.classList.remove('fs');document.body.classList.remove('fs-lock');fsLabel();
   try{if(document.fullscreenElement){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}}catch(e){}
 }
 fsBtn.addEventListener('click',function(){stage.classList.contains('fs')?exitFs():enterFs()});
+$('#replayBtn').addEventListener('click',replayIntro);
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&stage.classList.contains('fs'))exitFs()});
 
 /* ---------- tabs ---------- */
