@@ -596,8 +596,8 @@ function startIntro(q,now){
       },delay);
     });
   }
-  /* bij het laden van de pagina eerst 3 seconden wachten */
-  function goLater(){setTimeout(function(){if(gen===introGen)go()},3000)}
+  /* bij het laden van de pagina eerst 2 seconden wachten */
+  function goLater(){setTimeout(function(){if(gen===introGen)go()},2000)}
   if(now)go();
   else if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();goLater()}},{threshold:.3});
@@ -671,7 +671,7 @@ function enterFs(){
   stage.appendChild(backdrop);
   stage.classList.add('fs');document.body.classList.add('fs-lock');fsLabel();
   try{var p=stage.requestFullscreen&&stage.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}
-  replayIntro(10000);
+  replayIntro(2000);
 }
 function exitFs(){
   stage.classList.remove('fs');document.body.classList.remove('fs-lock');fsLabel();
