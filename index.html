@@ -119,7 +119,7 @@ button,input,textarea{font:inherit;color:inherit}
 .leaf:hover .blade{filter:brightness(1.18)}
 .leaf .flash{fill:#fff3a0;opacity:0;pointer-events:none}
 .leaf.new .flash{animation:flash 1.1s ease-out}
-.leaf.new .lf{animation:grow 1s cubic-bezier(.2,1.5,.4,1)}
+.leaf.new .lf{animation:grow 1.5s cubic-bezier(.2,1.5,.4,1)}
 /* intro: blaadjes wachten tot hun lichtje aankomt */
 .leaf.hold{opacity:0;pointer-events:none}
 .bud{fill:#a2b866;stroke:#5c6e2a;stroke-width:.8;pointer-events:none}
@@ -564,7 +564,7 @@ function introSpark(sp,cb){
   [glow,crisp].forEach(function(p){p.style.strokeDasharray=pl.total;p.style.strokeDashoffset=pl.total;trailG.appendChild(p)});
   var halo=sv('circle',{r:13,fill:'#fff3a0',opacity:.7,filter:'url(#blur3)'}),dot=sv('circle',{r:5.5,fill:'#fffbe0'});
   sparkG.append(halo,dot);
-  var dur=Math.max(700,Math.min(1500,pl.total*2)),t0=null,done=false;
+  var dur=Math.max(1100,Math.min(2400,pl.total*3.2)),t0=null,done=false;
   function place(dist){var q=pointAt(pts,pl,dist);halo.setAttribute('cx',q[0]);halo.setAttribute('cy',q[1]);dot.setAttribute('cx',q[0]);dot.setAttribute('cy',q[1]);glow.style.strokeDashoffset=crisp.style.strokeDashoffset=pl.total-dist}
   function finish(){
     if(done)return;done=true;place(pl.total);halo.remove();dot.remove();cb();
@@ -578,7 +578,7 @@ var introGen=0;
 function startIntro(q,now){
   var n=q.length;if(!n)return;
   var gen=++introGen;
-  var step=Math.min(220,3500/n),landed=0,counter=$('#count').parentNode;
+  var step=Math.min(380,6000/n),landed=0,counter=$('#count').parentNode;
   for(var i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=q[i];q[i]=q[j];q[j]=t}
   function setCount(k){var w=plural(k,'blaadje','blaadjes');$('#count').textContent=k;$('#countWord').textContent=w;$('#stageCount').textContent=k+' '+w}
   counter.setAttribute('aria-live','off');setCount(0);
@@ -596,11 +596,13 @@ function startIntro(q,now){
       },delay);
     });
   }
+  /* bij het laden van de pagina eerst 3 seconden wachten */
+  function goLater(){setTimeout(function(){if(gen===introGen)go()},3000)}
   if(now)go();
   else if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{threshold:.3});
+    var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();goLater()}},{threshold:.3});
     io.observe($('#stage'));
-  }else go();
+  }else goLater();
 }
 /* intro opnieuw afspelen met de blaadjes die nu aan de boom hangen */
 var replayTimer=null;
